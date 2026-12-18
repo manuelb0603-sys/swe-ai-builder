@@ -2,7 +2,7 @@
 
 **Build LLM features that are worth building, behave predictably, and are owned.**
 
-Version 1.0 · October 2026 · Companion to [`SWE AI Builder Copilot.md`](./SWE%20AI%20Builder%20Copilot.md) and [`System Review Copilot.md`](./System%20Review%20Copilot.md)
+Version 1.2.0 · December 2026 · [Changelog](./CHANGELOG.md) · Companion to [`SWE AI Builder Copilot.md`](./SWE%20AI%20Builder%20Copilot.md) and [`System Review Copilot.md`](./System%20Review%20Copilot.md)
 
 ---
 
@@ -16,6 +16,7 @@ Version 1.0 · October 2026 · Companion to [`SWE AI Builder Copilot.md`](./SWE%
 - [Rules of the road](#rules-of-the-road)
 - [What this teaches at each level](#what-this-teaches-at-each-level)
 - [System Review](#system-review)
+- [Versioning and updates](#versioning-and-updates)
 - [Files](#files)
 
 ---
@@ -246,10 +247,29 @@ In Claude Code, save it as `.claude/skills/system-review/SKILL.md` and run `/sys
 
 ---
 
+## Versioning and updates
+
+The framework has one version for all its files, in each file's `version:` line and in [`CHANGELOG.md`](./CHANGELOG.md), with a git tag `vX.Y.Z` per release.
+
+| Bump | When | Example |
+|---|---|---|
+| **Major** | Artifacts or habits from older versions stop fitting: phases, gates or required files change | A new required phase |
+| **Minor** | A new rule, section or checklist item | A practice learned in a project |
+| **Patch** | Wording or examples, same meaning | A clearer sentence |
+
+**Upstream (a project improves the framework).** Copies in projects are read-only. When a project finds a practice that would hold in any repo, the agent adds one line under *Framework proposals* in that project's private change list. Practices that name the project's own modules, data or tools go in its `AGENTS.md` instead. When a few proposals have collected, one PR on this repo folds them in, bumps the version and adds a changelog entry; the owner merges it.
+
+**Downstream (projects pick up a release).** Each project's copy carries the `version:` line it was copied at. When you next work in a project, compare it with the latest release and read the changelog entries in between. Sync with one small branch per project (for example `chore_framework-sync-1-2-0`) through the project's normal PR flow. Projects you aren't working on can wait, except for security fixes, which every project takes right away.
+
+**Fewer copies.** In Claude Code, install the skills once at user level (`~/.claude/skills/<name>/SKILL.md`); projects then need only the principles block in `AGENTS.md`. Copilot and Codex read files in the repo, so projects that use them keep `docs/` copies, synced as above.
+
+---
+
 ## Files
 
 | File | Purpose |
 |---|---|
 | [`SWE AI Builder Copilot.md`](./SWE%20AI%20Builder%20Copilot.md) | The builder agent's full instructions |
 | [`System Review Copilot.md`](./System%20Review%20Copilot.md) | The System Review agent's full instructions (separate skill) |
+| [`CHANGELOG.md`](./CHANGELOG.md) | What changed in each version |
 | `README.md` | This guide |
