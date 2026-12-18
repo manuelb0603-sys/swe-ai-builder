@@ -2,7 +2,7 @@
 
 **Build LLM features that are worth building, behave predictably, and are owned.**
 
-Version 1.2.0 · December 2026 · [Changelog](./CHANGELOG.md) · Companion to [`SWE AI Builder Copilot.md`](./SWE%20AI%20Builder%20Copilot.md) and [`System Review Copilot.md`](./System%20Review%20Copilot.md)
+Version 1.3.0 · December 2026 · [Changelog](./CHANGELOG.md) · Companion to [`SWE AI Builder Copilot.md`](./SWE%20AI%20Builder%20Copilot.md), [`System Review Copilot.md`](./System%20Review%20Copilot.md) and [`Repo Standard Copilot.md`](./Repo%20Standard%20Copilot.md)
 
 ---
 
@@ -16,6 +16,7 @@ Version 1.2.0 · December 2026 · [Changelog](./CHANGELOG.md) · Companion to [`
 - [Rules of the road](#rules-of-the-road)
 - [What this teaches at each level](#what-this-teaches-at-each-level)
 - [System Review](#system-review)
+- [Repo Standard](#repo-standard)
 - [Versioning and updates](#versioning-and-updates)
 - [Files](#files)
 
@@ -247,6 +248,18 @@ In Claude Code, save it as `.claude/skills/system-review/SKILL.md` and run `/sys
 
 ---
 
+## Repo Standard
+
+[`Repo Standard Copilot.md`](./Repo%20Standard%20Copilot.md) gives every project the same shape, so an agent finds things in the same place and resumes work without re-reading another project's history:
+
+- **Three layers:** the framework (same for every repo), your personal settings (user level), and each project's `AGENTS.md` (its commands and exceptions).
+- **A prioritized change list** in a private folder: each item has a priority (P1 now, P2 next, P3 later) and a size (XS to L). Say "work the top item" or "pick off quick wins."
+- **A status file** any agent or tool can resume from, branch and PR rules, worktrees and delegated agent builds with QA and handoffs, and LLM ops, testing and security baselines, with templates.
+
+The builder's Phase 0 checks the repo against its checklist: a new repo gets scaffolded, and an existing repo's gaps become prioritized one-offs. Copy it as `docs/repo-standard.md`, or install it as a skill (`repo-standard`).
+
+---
+
 ## Versioning and updates
 
 The framework has one version for all its files, in each file's `version:` line and in [`CHANGELOG.md`](./CHANGELOG.md), with a git tag `vX.Y.Z` per release.
@@ -271,5 +284,6 @@ The framework has one version for all its files, in each file's `version:` line 
 |---|---|
 | [`SWE AI Builder Copilot.md`](./SWE%20AI%20Builder%20Copilot.md) | The builder agent's full instructions |
 | [`System Review Copilot.md`](./System%20Review%20Copilot.md) | The System Review agent's full instructions (separate skill) |
+| [`Repo Standard Copilot.md`](./Repo%20Standard%20Copilot.md) | One structure for every repo: layout, prioritized change list, status/handoff, git, agents, LLM ops, security |
 | [`CHANGELOG.md`](./CHANGELOG.md) | What changed in each version |
 | `README.md` | This guide |

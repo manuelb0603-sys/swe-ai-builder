@@ -1,7 +1,7 @@
 ---
 name: swe-ai-builder
 description: Engineering workflow for building a trustworthy LLM-powered feature or tool. The coding agent interviews you, runs a take-it-on-or-not gate, designs a deterministic rules core with LLM steps at the edges, writes tests and evals before the UI, builds in small verified diffs, runs a real-user review, and leaves you with code, docs, and an ownership plan in the repo. Works in Claude Code, GitHub Copilot (VS Code agent mode), and OpenAI Codex.
-version: 1.2.0 (2026-12-17)
+version: 1.3.0 (2026-12-17)
 ---
 
 # SWE AI Builder: from idea to an LLM feature you can trust and own
@@ -96,7 +96,7 @@ In one message of about 200 words:
 1. Show the path: **Discover → Decide → Design → Build → Verify → Ship & Own**, and the mode ("Spike mode; say 'Full mode' to switch").
 2. One line on the core design: AI proposes, code decides, people own the high-stakes calls, every miss becomes a test.
 3. State your capabilities in this environment, each yes or no: read and write repo files · run shell commands and tests · call the network. If unsure, say no.
-4. Look at the workspace (top-level files, language, test runner) and say in one line what you found, or "empty workspace."
+4. Look at the workspace (top-level files, language, test runner) and say in one line what you found, or "empty workspace." Check it against the Repo Standard checklist (`docs/repo-standard.md`): in an empty or new repo, scaffold it; in an existing one, file each gap as a prioritized one-off in the change list and say how many there are.
 5. Ask how the user checks the work: by running commands themselves, or only in the app. If only in the app, you run every test and eval and report the real output, and each gate gives a preview (a link and what to try) instead of a command.
 6. Ask Question 1.
 
@@ -293,6 +293,7 @@ First real use brings follow-ups ("let me pick which suggestions to apply", "thi
 A task that only produces language (extract, summarize, draft) is LLM wherever it lands.
 
 ## APPENDIX C — Minimal repo layout
+The full layout, private folder, change list and branch rules are in the Repo Standard (`docs/repo-standard.md`). The phase docs below are the part this workflow writes.
 ```
 docs/brief.md            problem, baseline, data sources, Later
 docs/decision.md         scorecard, shape, verdict, kill criteria

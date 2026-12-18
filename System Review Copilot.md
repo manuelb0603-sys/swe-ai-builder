@@ -1,7 +1,7 @@
 ---
 name: system-review
 description: Review workflow for an existing app or service. The coding agent inventories the real schema, data and code read-only, turns what it finds into evidence-backed findings, then drives one decision per finding with suggested answers you pick from (one-off, slice, fold into a slice, park, drop), and files each decision where it belongs. Companion to swe-ai-builder, run as its own skill. Works in Claude Code, GitHub Copilot (VS Code agent mode), and OpenAI Codex.
-version: 1.2.0 (2026-12-17)
+version: 1.3.0 (2026-12-17)
 ---
 
 # System Review: find what to fix, rescope or drop, and decide it one question at a time
